@@ -1,7 +1,5 @@
 # Integrasi OOP pada CRUD Mahasiswa (PBO Pertemuan 09)
 
-**Universitas Muhammadiyah Sukabumi**
-
 ## 🎯 Tujuan
 Mengintegrasikan konsep OOP PHP 8+ (`class`, `object`, `encapsulation`, `inheritance`, `__call` overloading, `overriding`, dan `polymorphism`) pada aplikasi CRUD berbasis array dan session tanpa database.
 
