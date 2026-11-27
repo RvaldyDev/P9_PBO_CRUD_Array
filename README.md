@@ -1,25 +1,41 @@
-### 📁 Struktur File & Folder
+# Integrasi OOP pada CRUD Mahasiswa (PBO Pertemuan 09)
+
+**Universitas Muhammadiyah Sukabumi**
+
+## 🎯 Tujuan
+Mengintegrasikan konsep OOP PHP 8+ (`class`, `object`, `encapsulation`, `inheritance`, `__call` overloading, `overriding`, dan `polymorphism`) pada aplikasi CRUD berbasis array dan session tanpa database.
+
+## ⚙️ Kebutuhan
+- **PHP 8+** (XAMPP — hanya **Apache** yang dijalankan; MySQL tidak diperlukan)
+
+## 🚀 Cara Menjalankan
+1. Nyalakan **Apache** di XAMPP Control Panel.
+2. Pastikan folder proyek berada di `htdocs` (contoh: `D:\xampp\htdocs\P9_PBO`).
+3. Buka `http://localhost/P9_PBO/` di browser untuk aplikasi CRUD.
+4. Buka `http://localhost/P9_PBO/uji_oop.php` untuk eksperimen OOP.
+
+## 📁 Struktur Folder
 
 ```text
 P9_PBO/
 ├── Mahasiswa.php       # Model Mahasiswa, turunan (Reguler, Beasiswa, Prestasi), factory, dan polimorfisme UKT
 ├── DataMahasiswa.php   # Pengelola array dan operasi CRUD (tambah, ubah, hapus, validasi NIM)
-├── index.php           # Pengendali session, request POST/GET, dan tampilan aplikasi
+├── index.php           # Pengendali session, form, dan tampilan tabel HTML
 ├── style.css           # Stylesheet eksternal (tema gelap, BackgroundBeams, Custom Select, BorderBeam)
-└── uji_oop.php         # Skrip eksperimen OOP (__call, getter/setter, polimorfisme, destructor)
+├── uji_oop.php         # Skrip eksperimen tambahan OOP dan destructor
+└── README.md           # Petunjuk penggunaan proyek
 ```
 
-### Ringkasan File
+## 📄 Daftar File
 
 | File | Fungsi |
 | :--- | :--- |
-| `Mahasiswa.php` | Definisi class `Mahasiswa`, `MahasiswaReguler`, `MahasiswaBeasiswa`, `MahasiswaPrestasi`, `buatMahasiswa()`, dan `tampilUKT()` |
-| `DataMahasiswa.php` | Pengelolaan data mahasiswa berbasis array (`semua`, `cari`, `tambah`, `ubah`, `hapus`) |
-| `index.php` | Pengendali `$_SESSION`, validasi CSRF token, escaping HTML, dan antarmuka CRUD |
-| `style.css` | Styling antarmuka aplikasi |
-| `uji_oop.php` | Pengujian terpisah konsep OOP dan log `__destruct()` |                                    # Kode dasar implementasi overriding (Hewan)
-
-```
+| `Mahasiswa.php` | Model, turunan (`MahasiswaReguler`, `MahasiswaBeasiswa`, `MahasiswaPrestasi`), factory `buatMahasiswa()`, dan polimorfisme `tampilUKT()` |
+| `DataMahasiswa.php` | Pengelola array dan operasi CRUD (`semua`, `cari`, `tambah`, `ubah`, `hapus`) |
+| `index.php` | Pengendali `$_SESSION`, validasi CSRF token, form, dan tampilan tabel HTML |
+| `style.css` | Stylesheet eksternal untuk tampilan aplikasi |
+| `uji_oop.php` | Eksperimen tambahan OOP (`__call`, getter/setter, polimorfisme, dan `__destruct`) |
+| `README.md` | Petunjuk singkat penggunaan |
 
 <p align="left">
   <a href="https://github.com/RvaldyDev">
@@ -28,3 +44,6 @@ P9_PBO/
   <img src="https://img.shields.io/badge/PHP-8.x-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP" />
   <img src="https://img.shields.io/badge/Environment-Laragon%20%2F%20XAMPP-007ACC?style=for-the-badge&logo=xampp&logoColor=white" alt="Environment" />
 </p>
+## 📝 Catatan
+- Gunakan **data fiktif** saja; perhitungan UKT hanya simulasi.
+- Data disimpan di `$_SESSION` (bersifat sementara, akan hilang jika sesi berakhir).
