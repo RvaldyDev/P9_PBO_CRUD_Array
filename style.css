@@ -1,0 +1,367 @@
+/* Style terpisah untuk CRUD Data Mahasiswa (adaptasi 21st.dev BackgroundBeams + shadcn/ui) */
+:root {
+    --bg: #09090b;
+    --card: rgba(24, 24, 27, 0.82);
+    --border: rgba(255, 255, 255, 0.12);
+    --text: #fafafa;
+    --muted: #a1a1aa;
+    --accent: #2563eb;
+    --accent-hover: #3b82f6;
+    --danger: #ef4444;
+    --danger-hover: #dc2626;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    min-height: 100vh;
+    padding: 40px 16px;
+    position: relative;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Latar belakang BackgroundBeams (adaptasi 21st.dev) */
+.beams-bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.beams-bg svg {
+    width: 100%;
+    height: 100%;
+    opacity: 0.75;
+}
+
+.beam-line {
+    stroke-dasharray: 180 620;
+    stroke-dashoffset: 800;
+    animation: beam-flow 9s linear infinite;
+}
+
+.beam-line:nth-child(2n) {
+    animation-duration: 12s;
+    animation-delay: -3s;
+}
+
+.beam-line:nth-child(3n) {
+    animation-duration: 15s;
+    animation-delay: -6s;
+}
+
+@keyframes beam-flow {
+    0% {
+        stroke-dashoffset: 800;
+    }
+    100% {
+        stroke-dashoffset: -800;
+    }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 1000px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+h1 {
+    margin: 0 0 20px;
+    font-size: 28px;
+    font-weight: 700;
+    background: linear-gradient(to bottom, #ffffff, #a1a1aa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.error {
+    color: #fca5a5;
+    background: rgba(239, 68, 68, 0.14);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.crud-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+input,
+select,
+button,
+.btn-link {
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    border: 1px solid var(--border);
+}
+
+input,
+select {
+    background: rgba(24, 24, 27, 0.85);
+    color: var(--text);
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input::placeholder {
+    color: var(--muted);
+}
+
+input:hover,
+select:hover {
+    border-color: rgba(255, 255, 255, 0.28);
+}
+
+input:focus,
+select:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 1px #0ea5e9;
+}
+
+button[type="submit"] {
+    background: var(--accent);
+    color: #fff;
+    border-color: transparent;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s, box-shadow 0.2s, filter 0.2s;
+}
+
+button[type="submit"]:hover {
+    background: var(--accent-hover);
+    box-shadow: 0 0 14px rgba(59, 130, 246, 0.6);
+    filter: brightness(1.1);
+}
+
+.btn-link {
+    color: var(--muted);
+    text-decoration: none;
+    background: transparent;
+}
+
+.btn-link:hover {
+    color: var(--text);
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+td,
+th {
+    border-bottom: 1px solid var(--border);
+    padding: 12px 14px;
+    text-align: left;
+}
+
+th {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--muted);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+td a {
+    color: #38bdf8;
+    text-decoration: none;
+    margin-right: 10px;
+    font-weight: 500;
+}
+
+td a:hover {
+    text-decoration: underline;
+}
+
+form.inline {
+    display: inline;
+}
+
+.btn-hapus {
+    background: var(--danger);
+    padding: 6px 10px;
+    font-size: 13px;
+}
+
+.btn-hapus:hover {
+    background: var(--danger-hover);
+}
+
+/* Custom Select (adaptasi shadcn/ui select-10) */
+.custom-select {
+    position: relative;
+    min-width: 150px;
+}
+
+.select-trigger {
+    width: 100%;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 12px;
+    background: rgba(24, 24, 27, 0.85);
+    color: var(--text);
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.select-trigger:hover {
+    background: rgba(24, 24, 27, 0.95);
+    border-color: rgba(255, 255, 255, 0.28);
+}
+
+.custom-select.is-open .select-trigger,
+.select-trigger:focus-visible {
+    outline: none;
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 1px #0ea5e9;
+}
+
+.select-icon {
+    opacity: 0.6;
+    flex-shrink: 0;
+    transition: transform 0.18s ease;
+}
+
+.custom-select.is-open .select-icon {
+    transform: rotate(180deg);
+}
+
+.select-content {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 100%;
+    z-index: 50;
+    padding: 4px;
+    background: #18181b;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+}
+
+.custom-select.is-open .select-content {
+    display: block;
+}
+
+.select-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 7px 10px 7px 30px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.15s ease;
+}
+
+.select-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.select-item.is-selected {
+    background: rgba(99, 68, 245, 0.2);
+    color: #ffffff;
+}
+
+.select-check {
+    position: absolute;
+    left: 8px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    color: #18ccfc;
+}
+
+.select-item.is-selected .select-check {
+    display: flex;
+}
+
+/* BorderBeam (adaptasi 21st.dev border-beam) */
+@property --border-beam-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes border-beam {
+    to {
+        --border-beam-angle: 360deg;
+    }
+}
+
+.border-beam-ring {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(
+        from var(--border-beam-angle),
+        transparent 0%,
+        #18ccfc 8%,
+        #6344f5 14%,
+        transparent 18%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    animation: border-beam 6s linear infinite;
+}
+
+/* Spasi tampilan NIM, Nama, Prodi */
+.mhs-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.mhs-nim,
+.mhs-nama,
+.mhs-prodi {
+    color: var(--text);
+}
