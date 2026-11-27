@@ -37,6 +37,10 @@ P9_PBO/
 | `uji_oop.php` | Eksperimen tambahan OOP (`__call`, getter/setter, polimorfisme, dan `__destruct`) |
 | `README.md` | Petunjuk singkat penggunaan |
 
+## 📝 Catatan
+- Gunakan **data fiktif** saja; perhitungan UKT hanya simulasi.
+- Data disimpan di `$_SESSION` (bersifat sementara, akan hilang jika sesi berakhir).
+
 <p align="left">
   <a href="https://github.com/RvaldyDev">
     <img src="https://img.shields.io/badge/GitHub-RvaldyDev-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
@@ -44,6 +48,3 @@ P9_PBO/
   <img src="https://img.shields.io/badge/PHP-8.x-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP" />
   <img src="https://img.shields.io/badge/Environment-Laragon%20%2F%20XAMPP-007ACC?style=for-the-badge&logo=xampp&logoColor=white" alt="Environment" />
 </p>
-## 📝 Catatan
-- Gunakan **data fiktif** saja; perhitungan UKT hanya simulasi.
-- Data disimpan di `$_SESSION` (bersifat sementara, akan hilang jika sesi berakhir).
